@@ -379,7 +379,6 @@ export function Docs({ path }: { path: string }) {
             {mobile ? <X /> : <AlignLeft />}
           </button>
           <a className="docs-brand" href="#/" aria-label="Liquid Glass UI">
-            <img src="./art/drop.webp" alt="" />
             Liquid Glass UI
           </a>
           <nav className="doc-nav">

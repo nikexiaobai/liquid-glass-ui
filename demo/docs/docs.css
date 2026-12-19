@@ -101,11 +101,6 @@ html:has(.docs) {
   line-height: 1;
   white-space: nowrap;
 }
-.docs-brand img {
-  width: clamp(38px, 3vw, 47px);
-  height: auto;
-  display: block;
-}
 .doc-nav,
 .docs-tools,
 .docs-search,
@@ -972,9 +967,6 @@ body:has(.doc-search-panel[open]) {
     font-size: 18px;
     gap: 1px;
   }
-  .docs-brand img {
-    width: 32px;
-  }
   .docs-tools {
     gap: 0;
   }
@@ -1053,9 +1045,6 @@ body:has(.doc-search-panel[open]) {
   }
 }
 @media (max-width: 360px) {
-  .docs-brand img {
-    display: none;
-  }
   .docs-brand {
     font-size: 16px;
   }

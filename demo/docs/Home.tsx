@@ -132,7 +132,6 @@ export function Home() {
         <header className="home-header">
           <div className="home-header__inner">
             <a className="home-brand" href="#/" aria-label="Liquid Glass UI">
-              <img src="./art/drop.webp" alt="" />
               <span>Liquid Glass UI</span>
             </a>
             <nav className="home-nav" aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
@@ -231,10 +230,7 @@ export function Home() {
 
         <footer className="home-footer">
           <div className="home-footer__inner">
-            <span className="home-footer__brand">
-              <img src="./art/drop.webp" alt="" />
-              Liquid Glass UI
-            </span>
+            <span className="home-footer__brand">Liquid Glass UI</span>
             <nav aria-label={lang === 'zh' ? '页脚导航' : 'Footer navigation'}>
               <a href="#/guide">{t.footerLinks.guide}</a>
               <a href="#/components">{t.footerLinks.components}</a>

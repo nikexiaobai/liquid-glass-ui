@@ -175,12 +175,6 @@ html[data-lg-theme='dark'] .home-backdrop {
   white-space: nowrap;
   color: var(--home-ink);
 }
-.home-brand img {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-  display: block;
-}
 .home-nav {
   display: flex;
   align-items: center;
@@ -614,11 +608,6 @@ html[data-lg-theme='dark'] .home-cta--glass {
   font-weight: 680;
   color: var(--home-ink);
 }
-.home-footer__brand img {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
 .home-footer nav {
   display: flex;
   flex-wrap: wrap;
@@ -691,10 +680,6 @@ html[data-lg-theme='dark'] .home-cta--glass {
   .home-brand {
     font-size: 15.5px;
     gap: 6px;
-  }
-  .home-brand img {
-    width: 25px;
-    height: 25px;
   }
   .home-tools {
     gap: 2px;
