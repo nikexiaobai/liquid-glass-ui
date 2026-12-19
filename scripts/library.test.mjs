@@ -39,7 +39,7 @@ async function open(t, key = '', mobile = false) {
     assert.deepEqual(errors, [])
   })
   page.setDefaultTimeout(7000)
-  await page.goto(server.resolvedUrls.local[0] + (key ? '#/components/' + key : ''))
+  await page.goto(server.resolvedUrls.local[0] + '#/components/' + (key || 'button'))
   await page.locator('.doc-article h1').waitFor()
   return page
 }

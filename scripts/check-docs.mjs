@@ -40,7 +40,7 @@ try {
     p.on('console', (e) => {
       if (e.type() === 'error' || e.type() === 'warning') log(e.text().slice(0, 360))
     })
-    await p.goto(server.resolvedUrls.local[0])
+    await p.goto(server.resolvedUrls.local[0] + '#/components/button')
     await p.locator('.doc-article').waitFor()
     await p.addScriptTag({ path: axe })
     const links = await p.locator('.doc-side a:not(.doc-all)').evaluateAll((els) => els.map((el) => el.hash))

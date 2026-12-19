@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { GlassSurface } from '../GlassSurface'
-import { ChevronIcon } from '../icons'
 import { useControllableState } from '../../hooks/useControllableState'
 import { cx } from '../../lib/utils'
 import { useGlassLocale } from '../../locale/LocaleProvider'
@@ -18,6 +17,24 @@ export interface GlassPaginationProps {
   siblings?: number
   className?: string
   style?: CSSProperties
+}
+
+function PageArrow({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={direction === 'left' ? 'M9.75 3.25 5 8l4.75 4.75' : 'M6.25 3.25 11 8l-4.75 4.75'} />
+    </svg>
+  )
 }
 
 /** Page numbers to show, with `'…'` where pages are skipped. */
@@ -72,12 +89,12 @@ export function GlassPagination({
       >
         <button
           type="button"
-          className="lg-page"
+          className="lg-page lg-page--nav"
           aria-label={locale.pagination.prev}
           disabled={page <= 1}
           onClick={() => go(page - 1)}
         >
-          <ChevronIcon direction="left" />
+          <PageArrow direction="left" />
         </button>
         {pageRange(page, count, siblings).map((p, i) =>
           p === '…' ? (
@@ -99,12 +116,12 @@ export function GlassPagination({
         )}
         <button
           type="button"
-          className="lg-page"
+          className="lg-page lg-page--nav"
           aria-label={locale.pagination.next}
           disabled={page >= count}
           onClick={() => go(page + 1)}
         >
-          <ChevronIcon direction="right" />
+          <PageArrow direction="right" />
         </button>
       </GlassSurface>
       {showTotal && <span className="lg-pagination__total">{locale.pagination.total(total)}</span>}

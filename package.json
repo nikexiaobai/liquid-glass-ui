@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-ui",
   "version": "0.1.0",
-  "description": "Liquid Glass React components with typed forms, tables, date pickers, responsive layout, scoped themes and bilingual controls.",
+  "description": "Liquid Glass UI components for React and Vue 3: refraction, blur, forms, tables, date pickers, responsive layout, scoped themes and bilingual controls.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -23,6 +23,10 @@
     "./style.css": {
       "types": "./dist/style.d.ts",
       "default": "./dist/liquid-glass-ui.css"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue.js"
     }
   },
   "files": [
@@ -36,6 +40,8 @@
   ],
   "keywords": [
     "react",
+    "vue",
+    "vue3",
     "ui",
     "components",
     "liquid-glass",
@@ -43,7 +49,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build --logLevel warn && node node_modules/typescript/bin/tsc -p tsconfig.build.json && node scripts/declarations.mjs",
+    "build": "vite build --logLevel warn && vite build --config vite.vue.config.ts --logLevel error && node node_modules/typescript/bin/tsc -p tsconfig.build.json && node scripts/declarations.mjs",
     "build:demo": "vite build --mode demo",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "format": "prettier --write src demo scripts vite.config.ts",
@@ -60,7 +66,8 @@
   },
   "peerDependencies": {
     "react": ">=18",
-    "react-dom": ">=18"
+    "react-dom": ">=18",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
@@ -78,6 +85,12 @@
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2",
     "typescript-api": "npm:typescript@^5.9.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vue": "^3.5.48"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
   }
 }

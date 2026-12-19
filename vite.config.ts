@@ -9,6 +9,11 @@ export default defineConfig(({ command, mode }) => {
       plugins: [react(), docPlugin()],
       root: 'demo',
       base: './',
+      define: {
+        __VUE_OPTIONS_API__: 'true',
+        __VUE_PROD_DEVTOOLS__: 'false',
+        __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
+      },
       build: { outDir: '../demo-dist', emptyOutDir: true },
     }
   }

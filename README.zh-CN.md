@@ -2,13 +2,13 @@
 
 [English](./README.md) | **简体中文** | [组件对照与迁移](./COMPATIBILITY.md)
 
-用 React 和 TypeScript 构建带折射、模糊和边缘高光的界面。提供 **92 个组件导出和 103 个交互示例**，包含表单、表格、日期、树、上传、弹层和组合组件。计数包含子组件、配置容器和语言容器。应用只需提供 React 与 React DOM，图标和二维码生成代码已随包分发。
+用 React 或 Vue 3 和 TypeScript 构建带折射、模糊和边缘高光的界面。提供 **92 个组件导出和 103 个交互示例**，包含表单、表格、日期、树、上传、弹层和组合组件。计数包含子组件、配置容器和语言容器。React 应用只需提供 React 与 React DOM，图标和二维码生成代码已随包分发；另提供 `liquid-glass-ui/vue` 入口在 Vue 3 中使用全部组件。
 
 ![Liquid Glass UI 中文文档中的按钮和尺寸示例，浅色主题](./docs/preview-zh.png)
 
 ## 在本地运行
 
-开发需要 Node.js 20.19+ 或 22.12+ 的受支持版本、npm。组件库支持 React 18 和 19，输出 ESM 和 TypeScript 声明。
+开发需要 Node.js 20.19+ 或 22.12+ 的受支持版本、npm。组件库支持 React 18 和 19，以及 Vue 3.5+，输出 ESM 和 TypeScript 声明。
 
 ```sh
 git clone https://github.com/nikexiaobai/liquid-glass-ui.git
@@ -19,10 +19,10 @@ npm run dev -- --port 5199
 
 打开 [文档站](http://localhost:5199/)，用 ⌘ K 或 Ctrl K 搜索中英文组件名。每个组件都有运行中的示例、源码、复制按钮和 API。可切换中英文、明暗主题和预览背景。
 
-- [组件总览](http://localhost:5199/#/components) · [快速上手](http://localhost:5199/#/guide) · [主题编辑器](http://localhost:5199/#/theme)
+- [组件总览](http://localhost:5199/#/components) · [快速上手](http://localhost:5199/#/guide) · [主题编辑器](http://localhost:5199/#/theme) · [Vue 3](http://localhost:5199/#/vue)
 - [表单校验](http://localhost:5199/#/components/form) · [固定列和万行表格](http://localhost:5199/#/components/table) · [虚拟列表](http://localhost:5199/#/components/virtual-list)
 - [项目清单](http://localhost:5199/#/components/pro-table) 的第二个示例可以新建、编辑和删除项目，支持重名校验、日期范围和本地附件。刷新后恢复示例数据。
-- [演示场](http://localhost:5199/#zh) 保留可拖动的透镜和成组的基础控件。透镜支持方向键、Shift 加速与 Home 复位。
+- [演示场](http://localhost:5199/#zh) 保留可跟随指针移动的液态玻璃透镜和成组的基础控件。把鼠标移入展示区，透镜会跟随；也可用方向键移动、Shift 加速、Home 复位。
 
 ## 安装到业务项目
 
@@ -55,6 +55,35 @@ export default function Example() {
 ```
 
 静态 `toast` 需要挂载一次 `GlassToaster`。多个应用区域需要互相独立的消息、通知和确认框时，在每个 `GlassApp` 内调用 `useGlassApp()`。
+
+## 在 Vue 3 中使用
+
+组件库提供 `liquid-glass-ui/vue` 入口，覆盖全部 92 个组件导出。它复用同一套 React 实现来渲染界面，因此需要同时安装 `vue`、`react` 和 `react-dom`；样式仍从主包引入。Vue 入口仅支持浏览器端渲染。
+
+```sh
+npm install liquid-glass-ui vue react react-dom
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GlassButton, GlassConfigProvider, GlassSwitch, zhCN } from 'liquid-glass-ui/vue'
+import 'liquid-glass-ui/style.css'
+
+const enabled = ref(true)
+</script>
+
+<template>
+  <GlassConfigProvider :locale="zhCN">
+    <GlassSwitch v-model="enabled" />
+    <GlassButton variant="tinted">保存</GlassButton>
+  </GlassConfigProvider>
+</template>
+```
+
+- 属性与事件回调与 React 版本一致；输入框、选择器、滑块、分段控制器、开关和复选框支持 `v-model`。
+- 默认插槽与具名插槽（如 `footer`、`action`、`title`）可直接使用；`GlassConfigProvider` 与 `GlassLocaleProvider` 是原生 Vue 组件，主题和语言会传递给内部所有组件与浮层。
+- [文档中的 Vue 3 实时示例](http://localhost:5199/#/vue) 展示了由 Vue 状态驱动的按钮、表单控件、卡片和弹窗。
 
 ## 组件目录
 

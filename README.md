@@ -2,13 +2,13 @@
 
 **English** | [简体中文](./README.zh-CN.md) | [Component mapping and migration](./COMPATIBILITY.md)
 
-React and TypeScript components with translucent surfaces, edge highlights and optical refraction. The library has **92 named component exports and 103 live examples**. Counts include child components, providers and advanced compositions. React and React DOM are the only peers. The icon and QR implementations ship with the library.
+React and Vue 3 components with translucent surfaces, edge highlights and optical refraction. The library has **92 named component exports and 103 live examples**. Counts include child components, providers and advanced compositions. React and React DOM are the only peers for React apps, and a `liquid-glass-ui/vue` entry exposes all components to Vue 3. The icon and QR implementations ship with the library.
 
 ![Liquid Glass UI button examples in the English documentation, dark theme](./docs/preview-en.png)
 
 ## Run the documentation
 
-Use a supported Node.js release in the 20.19+ or 22.12+ range and npm. The library targets React 18 and 19, with ES modules and TypeScript declarations.
+Use a supported Node.js release in the 20.19+ or 22.12+ range and npm. The library targets React 18 and 19 as well as Vue 3.5+, with ES modules and TypeScript declarations.
 
 ```sh
 git clone https://github.com/nikexiaobai/liquid-glass-ui.git
@@ -19,10 +19,10 @@ npm run dev -- --port 5199
 
 Open [the docs](http://localhost:5199/) and press ⌘ K or Ctrl K to find a component by its Chinese or English name. Each page has live examples, copyable TSX and a typed API reference. You can switch language, theme and preview background.
 
-- [Overview](http://localhost:5199/#/components) · [Guide](http://localhost:5199/#/guide) · [Theme editor](http://localhost:5199/#/theme)
+- [Overview](http://localhost:5199/#/components) · [Guide](http://localhost:5199/#/guide) · [Theme editor](http://localhost:5199/#/theme) · [Vue 3](http://localhost:5199/#/vue)
 - [Form validation](http://localhost:5199/#/components/form) · [Fixed columns and virtual tables](http://localhost:5199/#/components/table) · [10,000-row list](http://localhost:5199/#/components/virtual-list)
 - The second [ProTable example](http://localhost:5199/#/components/pro-table) combines creation, editing, duplicate detection, date ranges, local attachments and confirmed deletion. Reloading the page resets the sample data.
-- The [playground](http://localhost:5199/#en) keeps the draggable lens and grouped controls. Use arrow keys to move the lens, Shift for larger steps, and Home to reset it.
+- The [playground](http://localhost:5199/#en) keeps the pointer-following glass lens and grouped controls. Move the pointer over the stage and the lens follows it; arrow keys, Shift for larger steps and Home to recenter also work.
 
 ## Use the package
 
@@ -55,6 +55,35 @@ export default function Example() {
 ```
 
 Mount one `GlassToaster` for global `toast` calls. For independent regions, use `useGlassApp()` inside each `GlassApp` to access its own messages, notifications and confirmation queue.
+
+## Use with Vue 3
+
+The package ships a `liquid-glass-ui/vue` entry that covers all 92 component exports. It renders through the same React implementation, so install `vue` together with `react` and `react-dom`. Styles still come from the main stylesheet. The Vue entry is client-side only.
+
+```sh
+npm install liquid-glass-ui vue react react-dom
+```
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { GlassButton, GlassConfigProvider, GlassSwitch, enUS } from 'liquid-glass-ui/vue'
+import 'liquid-glass-ui/style.css'
+
+const enabled = ref(true)
+</script>
+
+<template>
+  <GlassConfigProvider :locale="enUS">
+    <GlassSwitch v-model="enabled" />
+    <GlassButton variant="tinted">Save</GlassButton>
+  </GlassConfigProvider>
+</template>
+```
+
+- Props and event callbacks match the React edition. Inputs, selects, sliders, segmented controls, switches and checkboxes support `v-model`.
+- Default and named slots such as `footer`, `action` and `title` work directly. `GlassConfigProvider` and `GlassLocaleProvider` are native Vue components whose theme and locale reach every nested component and overlay.
+- The [live Vue 3 example](http://localhost:5199/#/vue) in the docs shows Vue-driven buttons, form controls, cards and a dialog.
 
 ## Components
 

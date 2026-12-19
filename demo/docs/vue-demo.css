@@ -1,0 +1,60 @@
+.vue-doc-list {
+  margin: 10px 0 0;
+  padding-left: 1.25em;
+  color: var(--doc-text);
+  line-height: 1.85;
+  font-size: 15.5px;
+}
+.vue-doc-list li + li {
+  margin-top: 4px;
+}
+.vue-demo-host {
+  border-radius: 24px;
+  border: 1px solid var(--doc-hair);
+  background: var(--doc-code);
+  padding: clamp(14px, 2vw, 22px);
+}
+.vue-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--doc-ink);
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    sans-serif;
+}
+.vue-demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.vue-demo__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.vue-demo__hint {
+  margin: 6px 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--doc-muted);
+}
+.vue-demo__state {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--doc-muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .vue-demo__row > .lg-input,
+  .vue-demo__row > .lg-select,
+  .vue-demo__row > .lg-slider {
+    width: 100% !important;
+  }
+}

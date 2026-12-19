@@ -19,6 +19,7 @@ import { Api } from './Api'
 import { categories, entries, type Entry } from './catalog'
 import { Example, samples } from './Example'
 import { Guide, Theme } from './Guides'
+import { VuePage } from './VuePage'
 import './docs.css'
 
 const live = entries.filter((r) => r.sections.every((s) => samples[s.id]))
@@ -317,6 +318,7 @@ export function Docs({ path }: { path: string }) {
   const key = path === '#/components' ? 'all' : (path.split('/')[2] ?? 'button')
   const guide = path === '#/guide'
   const theme = path === '#/theme'
+  const vue = path === '#/vue'
   const item = live.find((e) => e.key === key)
   useEffect(() => {
     document.documentElement.lang = htmlLang[lang]
@@ -330,14 +332,16 @@ export function Docs({ path }: { path: string }) {
           ? zh
             ? '主题'
             : 'Theme'
-          : item
-            ? (zh ? item.title + ' ' : '') + item.name
-            : zh
-              ? '组件总览'
-              : 'Overview') + ' · Liquid Glass UI'
+          : vue
+            ? 'Vue 3'
+            : item
+              ? (zh ? item.title + ' ' : '') + item.name
+              : zh
+                ? '组件总览'
+                : 'Overview') + ' · Liquid Glass UI'
     savePreference('lg-docs-theme', dark ? 'dark' : 'light')
     saveLang(lang)
-  }, [lang, dark, item, theme, guide, zh])
+  }, [lang, dark, item, theme, guide, vue, zh])
   useEffect(() => {
     window.scrollTo(0, 0)
     setMobile(false)
@@ -359,7 +363,9 @@ export function Docs({ path }: { path: string }) {
     ['#/components', '组件', 'Components'],
     ['#/theme', '主题', 'Theme'],
     ['#' + lang + (dark ? '-dark' : ''), '演示场', 'Playground'],
+    ['#/vue', 'Vue 3', 'Vue 3'],
   ]
+  const current = guide ? 0 : vue ? 4 : theme ? 2 : 1
   return (
     <GlassConfigProvider theme={dark ? 'dark' : 'light'} locale={glassLocales[lang]}>
       <div className={'docs' + (mobile ? ' is-menu' : '')}>
@@ -372,13 +378,13 @@ export function Docs({ path }: { path: string }) {
           >
             {mobile ? <X /> : <AlignLeft />}
           </button>
-          <a className="docs-brand" href="#/components/button">
+          <a className="docs-brand" href="#/" aria-label="Liquid Glass UI">
             <img src="./art/drop.webp" alt="" />
             Liquid Glass UI
           </a>
           <nav className="doc-nav">
             {sections.map(([url, cn, en], i) => (
-              <a href={url} key={url} aria-current={i === (guide ? 0 : theme ? 2 : 1) ? 'page' : undefined}>
+              <a href={url} key={url} aria-current={i === current ? 'page' : undefined}>
                 {zh ? cn : en}
               </a>
             ))}
@@ -420,12 +426,14 @@ export function Docs({ path }: { path: string }) {
                 </a>
               ))}
             </nav>
-            <Sidebar zh={zh} current={guide || theme ? '' : key} onSelect={() => setMobile(false)} />
+            <Sidebar zh={zh} current={guide || theme || vue ? '' : key} onSelect={() => setMobile(false)} />
           </div>
           {guide ? (
             <Guide zh={zh} />
           ) : theme ? (
             <Theme zh={zh} />
+          ) : vue ? (
+            <VuePage zh={zh} />
           ) : key === 'all' ? (
             <Overview zh={zh} />
           ) : item ? (

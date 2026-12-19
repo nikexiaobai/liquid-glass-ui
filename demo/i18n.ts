@@ -7,10 +7,11 @@ const en = {
   switchLang: '中文',
   switchLangLabel: 'Switch to Chinese',
   heroTitle: 'Liquid Glass UI',
-  heroSub: 'Drag the lens to see the text bend at its edges.',
+  heroSub: 'Move your pointer across the stage and watch the text bend at the glass edges.',
   docs: 'All components',
-  lensLabel: 'Drag the lens, or use the arrow keys to move it and Home to reset',
-  lensText: 'LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS',
+  lensLabel: 'Move your pointer to guide the lens, or use the arrow keys and Home to recenter',
+  lensText:
+    'LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS LIQUID GLASS',
   theme: { label: 'Theme', light: 'Light', dark: 'Dark' },
 
   sections: {
@@ -186,10 +187,11 @@ const zh: Messages = {
   switchLang: 'EN',
   switchLangLabel: '切换到英文',
   heroTitle: '液态玻璃 UI',
-  heroSub: '拖动下方透镜，观察文字在玻璃边缘的折射。',
+  heroSub: '移动鼠标，观察文字在玻璃边缘的折射。',
   docs: '组件总览',
-  lensLabel: '拖动透镜或使用方向键移动，按 Home 复位',
-  lensText: '液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃',
+  lensLabel: '移动鼠标让透镜跟随，或使用方向键移动，按 Home 复位',
+  lensText:
+    '液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃 液态玻璃',
   theme: { label: '主题', light: '浅色', dark: '深色' },
 
   sections: {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   GlassAccordion,
   GlassAlert,
@@ -31,7 +31,6 @@ import {
   GlassSpinner,
   GlassStepper,
   GlassSteps,
-  GlassSurface,
   GlassSwitch,
   GlassTable,
   GlassTabs,
@@ -41,6 +40,7 @@ import {
   GlassTooltip,
   toast,
 } from '../src'
+import { Lens } from './Lens'
 import {
   glassLocales,
   htmlLang,
@@ -724,103 +724,6 @@ function DisplaySection({ t }: { t: Messages }) {
 
 /* ---------------------------------------------------------------- */
 
-function Lens({ text, label }: { text: string; label: string }) {
-  const pos = useRef({ x: 0, y: 0 })
-  const surface = useRef<HTMLElement>(null)
-  const bounds = useRef({ x: 0, y: 0 })
-  const drag = useRef<{ id: number; dx: number; dy: number } | null>(null)
-  const frame = useRef<number | null>(null)
-
-  const place = (lens: HTMLElement) => {
-    const limit = bounds.current
-    const p = pos.current
-    p.x = Math.max(-limit.x, Math.min(limit.x, p.x))
-    p.y = Math.max(-limit.y, Math.min(limit.y, p.y))
-    lens.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`
-  }
-
-  useEffect(() => {
-    const lens = surface.current!
-    const stage = lens.parentElement!
-    const observer = new ResizeObserver(() => {
-      bounds.current = { x: Math.max(0, stage.clientWidth / 2 - 26), y: Math.max(0, stage.clientHeight / 2 - 26) }
-      place(lens)
-    })
-    observer.observe(stage)
-    return () => {
-      observer.disconnect()
-      if (frame.current !== null) cancelAnimationFrame(frame.current)
-    }
-  }, [])
-
-  const onDown = (e: PointerEvent<HTMLElement>) => {
-    if (drag.current || e.button !== 0) return
-    e.currentTarget.setPointerCapture(e.pointerId)
-    drag.current = { id: e.pointerId, dx: e.clientX - pos.current.x, dy: e.clientY - pos.current.y }
-  }
-  const onMove = (e: PointerEvent<HTMLElement>) => {
-    if (drag.current?.id !== e.pointerId) return
-    pos.current.x = e.clientX - drag.current.dx
-    pos.current.y = e.clientY - drag.current.dy
-
-    // A high-polling pointer can send several samples between two paints.
-    if (frame.current !== null) return
-    const lens = e.currentTarget
-    frame.current = requestAnimationFrame(() => {
-      frame.current = null
-      place(lens)
-    })
-  }
-  const onUp = (e: PointerEvent<HTMLElement>) => {
-    if (drag.current?.id === e.pointerId) drag.current = null
-  }
-
-  return (
-    <div className="demo-lens-stage">
-      <div className="demo-lens-text" aria-hidden="true">
-        {text}
-      </div>
-      <GlassSurface
-        ref={surface}
-        tabIndex={0}
-        role="group"
-        aria-label={label}
-        onKeyDown={(event) => {
-          const p = pos.current
-          const step = event.shiftKey ? 36 : 12
-          if (event.key === 'Home') pos.current = { x: 0, y: 0 }
-          else if (event.key === 'ArrowRight') p.x += step
-          else if (event.key === 'ArrowLeft') p.x -= step
-          else if (event.key === 'ArrowUp') p.y -= step
-          else if (event.key === 'ArrowDown') p.y += step
-          else return
-          event.preventDefault()
-          place(event.currentTarget)
-        }}
-        radius={999}
-        blur={1}
-        refraction={60}
-        bezel={36}
-        tint="rgba(255,255,255,0.04)"
-        className="demo-lens"
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onLostPointerCapture={onUp}
-      />
-    </div>
-  )
-}
-
 function Wallpaper() {
-  return (
-    <div className="demo-wallpaper" aria-hidden="true">
-      <span className="blob blob--a" />
-      <span className="blob blob--b" />
-      <span className="blob blob--c" />
-      <span className="blob blob--d" />
-      <div className="demo-stripes" />
-    </div>
-  )
+  return <div className="demo-wallpaper" aria-hidden="true" />
 }
