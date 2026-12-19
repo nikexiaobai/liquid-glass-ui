@@ -1,0 +1,308 @@
+/* ============================================================
+   Navigation: tabs, breadcrumb, pagination, steps
+   ============================================================ */
+
+/* ---------- Tabs ---------- */
+
+.lg-tabs {
+  font-family: var(--lg-font);
+  color: var(--lg-fg);
+}
+.lg-tabs__list {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lg-tabs__panel {
+  padding: 16px 4px 0;
+  font-size: 15px;
+  line-height: 1.55;
+  outline: none;
+}
+.lg-tabs__panel:focus-visible {
+  box-shadow: 0 0 0 2px var(--lg-accent);
+  border-radius: 10px;
+}
+
+/* ---------- Breadcrumb ---------- */
+
+.lg-breadcrumb {
+  display: inline-flex;
+  padding: 6px 16px;
+  font-size: 14px;
+}
+.lg-breadcrumb ol {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lg-breadcrumb__link {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--lg-fg-muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.lg-breadcrumb__link:hover {
+  color: var(--lg-accent);
+}
+.lg-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--lg-accent);
+}
+.lg-breadcrumb__current {
+  padding: 2px 4px;
+  font-weight: 600;
+}
+.lg-breadcrumb__sep {
+  display: inline-flex;
+  color: var(--lg-fg-muted);
+  opacity: 0.7;
+}
+
+/* ---------- Pagination ---------- */
+
+.lg-pagination {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--lg-font);
+  color: var(--lg-fg);
+}
+.lg-pagination__bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+}
+.lg-page {
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lg-fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lg-page:hover:not(:disabled):not(.lg-page--active):not(.lg-page--dots) {
+  background: var(--lg-indicator);
+}
+.lg-page:active:not(:disabled):not(.lg-page--dots) {
+  transform: scale(1.08);
+}
+.lg-page:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.lg-page:focus-visible {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 1px;
+}
+.lg-page--active {
+  background: color-mix(in srgb, var(--lg-accent) 88%, transparent);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.lg-page--dots {
+  color: var(--lg-fg-muted);
+  cursor: default;
+}
+.lg-pagination__total {
+  color: var(--lg-fg-muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* ---------- Steps ---------- */
+
+.lg-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--lg-font);
+  color: var(--lg-fg);
+}
+.lg-steps--vertical {
+  flex-direction: column;
+}
+
+.lg-step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+.lg-steps--horizontal .lg-step {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.lg-steps--vertical .lg-step {
+  padding-bottom: 22px;
+}
+.lg-steps--vertical .lg-step:last-child {
+  padding-bottom: 0;
+}
+
+/* Connector line */
+.lg-step::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lg-fg) 14%, transparent);
+}
+.lg-step:last-child::after {
+  display: none;
+}
+.lg-steps--horizontal .lg-step::after {
+  top: 14px;
+  left: calc(50% + 22px);
+  right: calc(-50% + 22px);
+  height: 2px;
+}
+.lg-steps--vertical .lg-step::after {
+  left: 14px;
+  top: 34px;
+  bottom: 4px;
+  width: 2px;
+}
+.lg-step--done::after {
+  background: var(--lg-accent);
+}
+
+.lg-step__dot {
+  --lg-radius: 999px;
+  --lg-tint: rgba(255, 255, 255, 0.2);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--lg-fg-muted);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.lg-step__dot > * {
+  position: relative;
+  z-index: 2;
+}
+.lg-step--done .lg-step__dot,
+.lg-step--current .lg-step__dot {
+  --lg-tint: color-mix(in srgb, var(--lg-accent) 88%, transparent);
+  color: #fff;
+}
+.lg-step--current .lg-step__dot {
+  box-shadow:
+    var(--lg-shadow),
+    0 0 0 4px color-mix(in srgb, var(--lg-accent) 25%, transparent);
+}
+
+.lg-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+  min-width: 0;
+}
+.lg-step__title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.lg-step--todo .lg-step__title {
+  color: var(--lg-fg-muted);
+}
+.lg-step__desc {
+  font-size: 13px;
+  color: var(--lg-fg-muted);
+}
+
+.lg-navigation {
+  padding: 6px;
+  min-width: min(200px, 100%);
+  font-weight: 520;
+}
+.lg-navigation__list {
+  position: relative;
+  z-index: 2;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.lg-navigation--row > .lg-navigation__list {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+}
+.lg-navigation__item.lg-plain {
+  width: 100%;
+  min-height: 40px;
+  padding-inline-end: 14px;
+  justify-content: flex-start;
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  gap: 9px;
+}
+.lg-navigation__item[aria-current] {
+  background: var(--lg-accent);
+  color: white;
+}
+.lg-navigation__item[aria-expanded='true'] .lg-navigation__angle {
+  transform: rotate(90deg);
+}
+.lg-anchor {
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--lg-line);
+}
+.lg-anchor a {
+  padding: 6px 16px;
+  margin-inline-start: -1px;
+  color: inherit;
+  text-decoration: none;
+  border-inline-start: 3px solid transparent;
+}
+.lg-anchor a:hover,
+.lg-anchor a[aria-current] {
+  color: var(--lg-accent);
+  border-color: currentColor;
+}
+.lg-anchor--row {
+  flex-direction: row;
+  border: 0;
+  overflow-x: auto;
+}
+.lg-anchor--row a {
+  border-inline-start: 0;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}

@@ -1,0 +1,440 @@
+/* ============================================================
+   Feedback: alert, toast, tooltip, popover, menu, progress,
+   spinner, skeleton, drawer
+   ============================================================ */
+
+/* ---------- Alert ---------- */
+
+.lg-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  background: color-mix(in srgb, var(--lg-tone, transparent) 12%, var(--lg-tint));
+}
+.lg-alert__icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex: none;
+  margin-top: 1px;
+  color: var(--lg-tone, var(--lg-accent));
+}
+.lg-alert__content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+}
+.lg-alert__title {
+  font-weight: 650;
+}
+.lg-alert__desc {
+  color: var(--lg-fg-muted);
+}
+.lg-alert__title + .lg-alert__desc {
+  margin-top: 2px;
+}
+.lg-alert__action {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  align-self: center;
+}
+.lg-alert > .lg-icon-btn {
+  margin: -3px -3px 0 0;
+}
+
+/* ---------- Toast ---------- */
+
+.lg-toaster {
+  position: fixed;
+  z-index: 1200;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.lg-toaster--top {
+  top: 20px;
+}
+.lg-toaster--bottom {
+  bottom: 20px;
+  flex-direction: column-reverse;
+}
+
+.lg-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 10px 10px 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  pointer-events: auto;
+  animation: lg-toast-in 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+}
+.lg-toast .lg-alert__content {
+  padding: 2px 0;
+}
+.lg-toast__message {
+  font-weight: 600;
+}
+.lg-toast--leaving {
+  animation: lg-toast-out 0.22s ease forwards;
+}
+.lg-toaster--bottom .lg-toast {
+  animation-name: lg-toast-in-up;
+}
+.lg-toaster--bottom .lg-toast--leaving {
+  animation-name: lg-toast-out;
+}
+
+@keyframes lg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.9);
+  }
+}
+@keyframes lg-toast-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+@keyframes lg-toast-out {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* ---------- Tooltip & popover ---------- */
+
+.lg-tooltip-anchor {
+  display: inline-flex;
+}
+
+.lg-tooltip {
+  max-width: 260px;
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.lg-popover {
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 14px 16px;
+  line-height: 1.5;
+}
+.lg-popover__title {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 4px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.lg-popover__body {
+  position: relative;
+  z-index: 2;
+  color: var(--lg-fg-muted);
+}
+
+/* ---------- Dropdown menu ---------- */
+
+.lg-menu {
+  min-width: 200px;
+}
+.lg-menu__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  flex: none;
+}
+.lg-menu__label {
+  flex: 1;
+}
+.lg-menu__shortcut {
+  margin-left: 16px;
+  color: var(--lg-fg-muted);
+  font-size: 13px;
+}
+.lg-menu__item--danger {
+  color: #ff453a;
+}
+.lg-menu__item--danger.lg-option--active {
+  background: color-mix(in srgb, #ff453a 88%, transparent);
+  color: #fff;
+}
+.lg-menu__divider {
+  position: relative;
+  z-index: 2;
+  height: 1px;
+  margin: 5px 10px;
+  background: color-mix(in srgb, var(--lg-fg) 12%, transparent);
+}
+
+/* ---------- Progress ---------- */
+
+.lg-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--lg-font);
+}
+.lg-progress__track {
+  --lg-tint: rgba(120, 120, 128, 0.2);
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+}
+.lg-progress__track::after {
+  display: none;
+}
+.lg-progress__bar {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--lg-accent), white 25%), var(--lg-accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+/* Slide the rounded end through the clipped track without resizing it each frame. */
+.lg-progress__track:not(.lg-progress--indeterminate) .lg-progress__bar {
+  transform: translateX(calc(var(--lg-pct) - 100%));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lg-progress--indeterminate .lg-progress__bar {
+  right: auto;
+  width: 35%;
+  animation: lg-indeterminate 1.3s ease-in-out infinite;
+}
+@keyframes lg-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+.lg-progress__text {
+  min-width: 3ch;
+  color: var(--lg-fg-muted);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-progress-circle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  font-family: var(--lg-font);
+}
+.lg-progress-circle > svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.lg-progress-circle__track {
+  fill: none;
+  stroke: rgba(120, 120, 128, 0.22);
+}
+.lg-progress-circle__bar {
+  fill: none;
+  stroke: var(--lg-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lg-progress-circle.lg-progress--indeterminate > svg {
+  animation: lg-spin 1s linear infinite;
+}
+.lg-progress-circle__text {
+  font-size: 0.85em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--lg-fg);
+}
+
+@keyframes lg-spin {
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+/* ---------- Spinner ---------- */
+
+.lg-spinner {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  color: var(--lg-fg-muted);
+}
+.lg-spinner__spoke {
+  position: absolute;
+  left: 46%;
+  top: 0;
+  width: 8%;
+  height: 28%;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: 50% 178%;
+  transform: rotate(calc(var(--i) * 45deg));
+  animation: lg-spoke 0.8s linear infinite;
+  animation-delay: calc(var(--i) * 0.1s - 0.8s);
+}
+@keyframes lg-spoke {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.18;
+  }
+}
+
+/* ---------- Skeleton ---------- */
+
+.lg-skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lg-skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--lg-fg) 9%, transparent);
+}
+.lg-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: lg-shimmer 1.4s ease-in-out infinite;
+}
+.lg-skeleton--circle {
+  border-radius: 50%;
+}
+@keyframes lg-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-skeleton::after {
+    content: none;
+  }
+  .lg-spinner__spoke,
+  .lg-progress-circle.lg-progress--indeterminate > svg {
+    animation: none;
+  }
+  .lg-progress-circle__bar {
+    transition: none;
+  }
+}
+
+/* ---------- Drawer ---------- */
+
+.lg-drawer {
+  display: flex;
+  align-items: stretch;
+  padding: 12px;
+}
+.lg-drawer--right {
+  justify-content: flex-end;
+}
+.lg-drawer--left {
+  justify-content: flex-start;
+}
+.lg-drawer--bottom {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 8px 8px;
+}
+
+.lg-drawer__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 100%);
+  max-height: 100%;
+  padding: 20px 20px 16px;
+  outline: none;
+}
+.lg-drawer--right .lg-drawer__panel {
+  animation: lg-slide-right 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
+}
+.lg-drawer--left .lg-drawer__panel {
+  animation: lg-slide-left 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
+}
+.lg-drawer--bottom .lg-drawer__panel {
+  width: min(640px, 100%);
+  max-height: 85vh;
+  padding-top: 10px;
+  animation: lg-slide-up 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
+}
+@keyframes lg-slide-right {
+  from {
+    transform: translateX(105%);
+  }
+}
+@keyframes lg-slide-left {
+  from {
+    transform: translateX(-105%);
+  }
+}
+@keyframes lg-slide-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.lg-drawer__grabber {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: 38px;
+  height: 5px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lg-fg) 25%, transparent);
+}
+.lg-drawer__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lg-drawer__header .lg-modal__title {
+  margin: 0;
+}
+.lg-drawer__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.lg-drawer__footer {
+  margin-top: 16px;
+}

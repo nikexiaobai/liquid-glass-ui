@@ -1,0 +1,10 @@
+node_modules
+dist
+demo-dist
+.DS_Store
+*.log
+
+output/playwright/
+output/design/
+output/release/
+/*.tgz

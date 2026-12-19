@@ -1,0 +1,283 @@
+/* A single glass surface per widget. Scrolling rows use simple fills. */
+.lg-hier__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--lg-line);
+  border-radius: 11px;
+  background: var(--lg-field);
+  margin-block-end: 7px;
+  color: var(--lg-fg-muted);
+}
+.lg-hier__search input {
+  color: var(--lg-fg);
+  width: 1px;
+  line-height: 1.6;
+}
+.lg-hier__search input:focus-visible {
+  outline: none;
+}
+.lg-hier__search:focus-within {
+  border-color: var(--lg-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lg-accent) 16%, transparent);
+}
+.lg-hier__list {
+  min-width: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-radius: 10px;
+}
+.lg-hier__list[aria-disabled='true'] {
+  opacity: 0.58;
+  pointer-events: none;
+}
+.lg-hier__list:focus-visible {
+  outline: none;
+}
+.lg-hier__row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding-inline: 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease;
+}
+.lg-hier__row > svg {
+  flex: none;
+}
+.lg-hier__row:hover {
+  background: var(--lg-soft);
+}
+.lg-hier__row[aria-selected='true'] {
+  background: color-mix(in srgb, var(--lg-accent) 15%, transparent);
+}
+.lg-hier__row[aria-selected='true']:hover {
+  background: color-mix(in srgb, var(--lg-accent) 21%, transparent);
+}
+.lg-hier__row[aria-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--lg-fg-muted);
+  opacity: 0.65;
+}
+.lg-hier__list:focus-visible > .lg-hier__row.is-current {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: -2px;
+}
+.lg-hier__label,
+.lg-hier__label > small,
+.lg-transfer__head .lg-check__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lg-hier__label {
+  flex: 1;
+}
+.lg-hier__label > small {
+  display: block;
+  font-size: 12px;
+}
+.lg-hier__empty {
+  text-align: center;
+  padding: 20px 8px;
+}
+.lg-hier__mark {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 5.5px;
+  background: var(--lg-field);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--lg-fg) 30%, transparent),
+    inset 0 2px 2px var(--lg-rim-soft);
+}
+.lg-hier__mark.is-on {
+  color: white;
+  background: var(--lg-accent);
+  box-shadow:
+    inset 0 1px 1px var(--lg-rim-soft),
+    0 1px 4px color-mix(in srgb, var(--lg-accent) 22%, transparent);
+}
+.lg-hier__mark.is-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.lg-tree {
+  padding: 10px;
+  width: 100%;
+}
+.lg-tree-popup,
+.lg-cascader-popup {
+  --lg-hier-limit: max(76px, calc(50dvh - 102px));
+}
+.lg-tree-popup {
+  width: min(290px, calc(100vw - 16px));
+}
+.lg-tree__node {
+  gap: 7px;
+}
+.lg-tree__node.is-match .lg-hier__label {
+  font-weight: 650;
+}
+.lg-tree__angle,
+.lg-tree__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 28px;
+  border-radius: 7px;
+}
+.lg-tree__angle {
+  margin-inline-end: -4px;
+}
+.lg-tree__box {
+  margin-inline: -3px;
+}
+.lg-tree__angle[data-tree-tool] {
+  cursor: pointer;
+}
+.lg-tree__angle[data-tree-tool]:hover,
+.lg-tree__box:hover {
+  background: var(--lg-soft);
+}
+.lg-tree__angle svg {
+  transition: transform 0.16s ease;
+}
+.lg-tree__angle:dir(rtl) svg,
+.lg-hier__forward:dir(rtl) {
+  transform: rotate(180deg);
+}
+.lg-tree__node[aria-expanded='true'] .lg-tree__angle svg {
+  transform: rotate(90deg);
+}
+
+.lg-cascader-popup {
+  width: max-content;
+  min-width: min(256px, calc(100vw - 16px));
+}
+.lg-cascader-popup > .lg-hier__list {
+  width: min(372px, calc(100vw - 36px));
+}
+.lg-cascader__columns {
+  display: flex;
+  overflow-x: auto;
+  max-width: 100%;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.lg-cascader__column {
+  flex: 1 0 154px;
+  min-width: 0;
+}
+.lg-cascader__column + .lg-cascader__column {
+  padding-inline-start: 7px;
+  margin-inline-start: 7px;
+  border-inline-start: 1px solid var(--lg-line);
+}
+.lg-cascader__column .lg-hier__row {
+  min-width: 112px;
+}
+
+.lg-transfer {
+  width: 100%;
+  max-width: 100%;
+  container-type: inline-size;
+  padding: 11px;
+}
+.lg-transfer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+.lg-transfer__panel {
+  min-width: 0;
+  padding: 9px;
+}
+.lg-transfer__head {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  gap: 6px;
+  margin: 0 1px 6px;
+}
+.lg-transfer__head .lg-check {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 580;
+  gap: 8px;
+}
+.lg-transfer__head .lg-check__box {
+  width: 18px;
+  height: 18px;
+  --lg-radius: 6px;
+}
+.lg-transfer__count {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--lg-fg-muted);
+}
+.lg-transfer__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.lg-transfer__actions .lg-plain {
+  min-width: 34px;
+  height: 33px;
+  background: var(--lg-field);
+  border: 1px solid var(--lg-line);
+}
+.lg-transfer__actions .lg-plain:not(:disabled) {
+  color: #fff;
+  background: var(--lg-accent);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 1px var(--lg-rim-soft),
+    0 2px 7px var(--lg-line);
+}
+.lg-transfer__actions .lg-plain:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+.lg-transfer__actions:dir(rtl) svg {
+  transform: rotate(180deg);
+}
+
+@container (max-width:450px) {
+  .lg-transfer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .lg-transfer__actions {
+    flex-direction: row;
+  }
+  .lg-transfer__actions .lg-plain svg {
+    transform: rotate(90deg);
+  }
+  .lg-transfer__panel {
+    --lg-hier-limit: 146px;
+  }
+}
+@media (forced-colors: active) {
+  .lg-hier__row[aria-selected='true'],
+  .lg-hier__mark {
+    border: 1px solid Highlight;
+  }
+}

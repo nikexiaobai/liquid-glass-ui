@@ -1,0 +1,250 @@
+/* Notifications share the glass material and the toast/status palette. */
+.lg-notifications {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(372px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  pointer-events: none;
+}
+.lg-notifications--topLeft,
+.lg-notifications--topRight {
+  top: max(20px, env(safe-area-inset-top));
+}
+.lg-notifications--bottomLeft,
+.lg-notifications--bottomRight {
+  bottom: max(20px, env(safe-area-inset-bottom));
+  flex-direction: column-reverse;
+}
+.lg-notifications--topLeft,
+.lg-notifications--bottomLeft {
+  left: max(16px, env(safe-area-inset-left));
+}
+.lg-notifications--topRight,
+.lg-notifications--bottomRight {
+  right: max(16px, env(safe-area-inset-right));
+}
+.lg-notification {
+  --lg-tint: var(--lg-sheet);
+  display: flex;
+  gap: 12px;
+  padding: 17px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  pointer-events: auto;
+  animation: lg-toast-in 0.32s cubic-bezier(0.25, 1.15, 0.5, 1) backwards;
+}
+.lg-notifications--bottomLeft .lg-notification,
+.lg-notifications--bottomRight .lg-notification {
+  animation-name: lg-toast-in-up;
+}
+.lg-notification > .lg-icon-btn {
+  margin-block-start: -2px;
+  margin-inline-end: -4px;
+}
+.lg-notification__title {
+  font-size: 15px;
+  font-weight: 650;
+}
+.lg-notification .lg-alert__desc {
+  margin-block-start: 4px;
+}
+.lg-notification__action {
+  margin-block-start: 12px;
+}
+.lg-popconfirm {
+  display: grid;
+  gap: 8px;
+  line-height: 1.5;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 16px;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.lg-popconfirm.lg-glass {
+  max-width: min(320px, calc(100vw - 16px));
+}
+.lg-popconfirm__icon {
+  display: inline-flex;
+  color: var(--lg-warning);
+  flex: none;
+}
+.lg-popconfirm__actions,
+.lg-tour__actions,
+.lg-app-confirm .lg-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lg-popconfirm__actions {
+  margin-top: 6px;
+}
+.lg-app-confirm {
+  --lg-tint: var(--lg-sheet);
+  overflow-wrap: anywhere;
+}
+.lg-app-confirm .lg-error {
+  margin-top: 8px;
+}
+
+.lg-result {
+  padding: clamp(22px, 5vw, 40px);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.lg-result__icon {
+  display: grid;
+  place-items: center;
+  font-size: 56px;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  color: var(--lg-tone, var(--lg-accent));
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.lg-result__title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.lg-result__details {
+  text-align: start;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--lg-soft);
+}
+.lg-result__extra {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lg-watermark {
+  position: relative;
+  isolation: isolate;
+}
+.lg-watermark__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--lg-font);
+  font-weight: 550;
+  border-radius: inherit;
+}
+
+/* The shadow dims the viewport without blurring the highlighted target. */
+.lg-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  overflow: hidden;
+}
+.lg-tour__spot {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 0 0 150vmax rgba(7, 17, 38, 0.49);
+  pointer-events: none;
+}
+.lg-tour__spot[data-active] {
+  outline: 2px solid rgba(255, 255, 255, 0.84);
+}
+.lg-tour__panel {
+  --lg-tint: var(--lg-sheet);
+  position: absolute;
+  max-height: calc(100dvh - 20px);
+  width: min(344px, calc(100% - 20px));
+  padding: 19px;
+  overflow: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.lg-tour__panel h2 {
+  margin: 5px 0;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.lg-tour__count {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--lg-info);
+  font-size: 13px;
+}
+.lg-tour__actions {
+  margin-top: 20px;
+}
+.lg-tour__actions > :first-child {
+  margin-inline-end: auto;
+}
+.lg-affix {
+  position: sticky;
+  z-index: 10;
+}
+
+/* The two mask layers leave only the rounded outer ring visible. */
+@property --lg-beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.lg-border-beam {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--lg-beam-angle, 0deg),
+    transparent,
+    var(--lg-beam-from) calc(var(--lg-beam-span) * 0.58),
+    var(--lg-beam-to) var(--lg-beam-span),
+    transparent var(--lg-beam-span)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: lg-beam-turn 5s linear infinite;
+}
+@keyframes lg-beam-turn {
+  to {
+    --lg-beam-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-border-beam,
+  .lg-notification {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .lg-tour__spot[data-active],
+  .lg-tour__panel,
+  .lg-notification,
+  .lg-popconfirm {
+    outline: 2px solid CanvasText;
+  }
+  .lg-border-beam {
+    display: none;
+  }
+}

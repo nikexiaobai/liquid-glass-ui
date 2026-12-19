@@ -1,0 +1,110 @@
+.lg-pro-layout,
+.lg-pro-panel,
+.lg-pro-list,
+.lg-pro-table,
+.lg-editable {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+}
+.lg-pro-layout > header,
+.lg-pro-tools,
+.lg-pro-panel > header {
+  flex-flow: row wrap;
+  gap: 12px;
+  align-items: center;
+  display: flex;
+  margin-bottom: 16px;
+}
+.lg-pro-layout > header strong,
+.lg-pro-panel > header strong,
+.lg-pro-tools > strong {
+  font-size: 17px;
+}
+.lg-pro-layout > footer,
+.lg-pro-panel > footer {
+  border-top: 1px solid var(--lg-line);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.lg-pro-main {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 0;
+}
+.lg-pro-main > .lg-navigation {
+  min-width: 0;
+  flex: none;
+  width: clamp(144px, 27%, 240px);
+}
+.lg-pro-panel {
+  padding: 18px;
+}
+.lg-pro-content {
+  padding-block: 18px 0;
+}
+.lg-pro-tools {
+  justify-content: space-between;
+}
+.lg-pro-tools > form {
+  min-width: 0;
+  flex: 1 1 210px;
+  max-width: min(100%, 380px);
+}
+.lg-pro-tools > form .lg-input {
+  flex: 1;
+  height: 38px;
+}
+.lg-pro-list > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lg-pro-list > ul > li {
+  padding: 14px 2px;
+  border-top: 1px solid var(--lg-line);
+  overflow-wrap: anywhere;
+}
+.lg-pro-list > .lg-pagination {
+  margin-top: 10px;
+}
+.lg-editable td:has(.lg-input, .lg-number) {
+  min-width: 156px;
+}
+.lg-editable .lg-input {
+  height: 38px;
+  max-width: 255px;
+}
+.lg-editable .lg-number {
+  max-width: 118px;
+}
+.lg-editable .lg-error {
+  margin-block-start: 8px;
+}
+@container (max-width:540px) {
+  .lg-pro-main {
+    flex-direction: column;
+  }
+  .lg-pro-main > .lg-navigation {
+    width: 100%;
+  }
+  .lg-pro-main > .lg-navigation > .lg-navigation__list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .lg-pro-main .lg-navigation__item {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 3px 8px !important;
+  }
+  .lg-pro-tools > form {
+    max-width: 100%;
+    order: 3;
+    flex-basis: 100%;
+  }
+  .lg-pro-list > ul > li {
+    flex-wrap: wrap;
+  }
+}

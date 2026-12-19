@@ -1,0 +1,83 @@
+{
+  "name": "liquid-glass-ui",
+  "version": "0.1.0",
+  "description": "Liquid Glass React components with typed forms, tables, date pickers, responsive layout, scoped themes and bilingual controls.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nikexiaobai/liquid-glass-ui.git"
+  },
+  "homepage": "https://github.com/nikexiaobai/liquid-glass-ui#readme",
+  "bugs": {
+    "url": "https://github.com/nikexiaobai/liquid-glass-ui/issues"
+  },
+  "main": "./dist/liquid-glass-ui.js",
+  "module": "./dist/liquid-glass-ui.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/liquid-glass-ui.js"
+    },
+    "./style.css": {
+      "types": "./dist/style.d.ts",
+      "default": "./dist/liquid-glass-ui.css"
+    }
+  },
+  "files": [
+    "dist",
+    "README.zh-CN.md",
+    "COMPATIBILITY.md",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "liquid-glass",
+    "glassmorphism"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --logLevel warn && node node_modules/typescript/bin/tsc -p tsconfig.build.json && node scripts/declarations.mjs",
+    "build:demo": "vite build --mode demo",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "format": "prettier --write src demo scripts vite.config.ts",
+    "format:check": "prettier --check src demo scripts vite.config.ts",
+    "test": "npm run build && npm run build:demo && node --test --test-concurrency=1 scripts/*.test.mjs",
+    "perf": "node --test scripts/frame-stats.test.mjs && npm run build:demo && node scripts/perf.mjs",
+    "perf:report": "node scripts/perf-report.mjs",
+    "perf:matrix": "node --test scripts/frame-stats.test.mjs && npm run build:demo && node scripts/perf-matrix.mjs",
+    "check:package": "npm run build && node scripts/check-package.mjs",
+    "check:examples": "npm run build && node scripts/check-package.mjs --hydrate",
+    "check:docs": "npm run build:demo && node scripts/check-docs.mjs",
+    "check:browsers": "npm run build:demo && node scripts/check-browsers.mjs",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "highlight.js": "^11.11.1",
+    "jsqr": "^1.4.0",
+    "lucide-react": "^1.94.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.6.2",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "typescript-api": "npm:typescript@^5.9.3",
+    "vite": "^8.4.4"
+  }
+}
